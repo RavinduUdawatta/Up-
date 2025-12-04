@@ -17,7 +17,7 @@ body { margin:0; font-family:'Segoe UI', sans-serif; background:#f4f0fa; color:#
 header { background:#6A0DAD; color:white; text-align:center; padding:100px 20px; }
 header h1 { font-size:48px; margin:0; }
 header p { font-size:20px; margin:10px 0 30px; }
-.btn { background:#FFD700; color:#6A0DAD; padding:15px 30px; border:none; border-radius:8px; font-weight:bold; cursor:pointer; transition:0.3s; text-decoration:none; display:inline-block; }
+.btn { background:#FFD700; color:#6A0DAD; padding:15px 30px; border:none; border-radius:8px; font-weight:bold; cursor:pointer; transition:0.3s; text-decoration:none; display:inline-block; margin:5px; }
 .btn:hover { background:#e6c200; }
 section { padding:60px 20px; max-width:1200px; margin:auto; }
 .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; margin-top:30px; }
@@ -106,13 +106,52 @@ select, input { width:100%; max-width:300px; padding:8px; margin-top:5px; border
 <!-- Roadmap Form -->
 <section id="roadmapForm">
   <h2>Build Your Roadmap</h2>
-  <!-- Your existing roadmap form goes here -->
+  <form id="careerForm">
+    <label>Field:
+      <select id="field">
+        <option value="">Select Field</option>
+        <option value="mechanical">Mechanical</option>
+        <option value="accounting">Accounting</option>
+        <option value="it">IT</option>
+        <option value="healthcare">Healthcare</option>
+        <option value="business">Business</option>
+        <option value="arts">Arts</option>
+        <option value="entrepreneurship">Entrepreneurship</option>
+      </select>
+    </label>
+    <label>Education Level:
+      <select id="education">
+        <option value="">Select Education</option>
+        <option value="diploma">Diploma / Cert</option>
+        <option value="undergraduate">Undergraduate</option>
+        <option value="masters">Masters / Postgraduate</option>
+        <option value="professional">Professional / Certificate</option>
+      </select>
+    </label>
+    <label>Degree / Certification:
+      <select id="degree">
+        <option value="">Select Degree / Cert</option>
+      </select>
+    </label>
+    <label>Experience:
+      <select id="experience">
+        <option value="">Select Experience Level</option>
+        <option value="student">Student / Fresher</option>
+        <option value="entry">Entry Level</option>
+        <option value="mid">Mid Level</option>
+        <option value="senior">Senior Level</option>
+        <option value="entrepreneur">Entrepreneur / Self‑employed</option>
+      </select>
+    </label>
+    <button type="submit" class="btn">See My Roadmap</button>
+  </form>
+  <div id="roadmapOutput"></div>
 </section>
 
 <!-- Admin Panel -->
 <div class="admin-panel">
   <h2>Admin — Add / Update Degree</h2>
-  <!-- Your existing admin panel goes here -->
+  <p>Use your previous admin panel here</p>
 </div>
 
 <footer>
@@ -125,7 +164,7 @@ select, input { width:100%; max-width:300px; padding:8px; margin-top:5px; border
 </footer>
 
 <script>
-// 🔑 Firebase config - replace placeholders with your project info
+// 🔑 Firebase config - replace with your keys
 const firebaseConfig = {
   apiKey: "PASTE_YOUR_API_KEY_HERE",
   authDomain: "PASTE_YOUR_PROJECT.firebaseapp.com",
@@ -185,7 +224,7 @@ document.getElementById('saveProfileBtn').onclick = async () => {
   loadProfilesFeed();
 };
 
-// Load user profile for editing
+// Load user profile
 function loadUserProfile() {
   if(!currentUserId) return;
   db.collection('users').doc(currentUserId).get().then(doc=>{
