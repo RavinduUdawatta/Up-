@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UP Career Hub</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 20px; }
+.roadmap-card { border: 1px solid #aaa; padding: 15px; margin: 10px 0; border-radius: 8px; background: #f8f8f8; }
+label { display:block; margin-top:10px; }
+select, input { width: 200px; margin-top:5px; }
+button { margin-top: 15px; padding: 8px 12px; }
+</style>
+</head>
+<body>
+
+<h1>UP Career Hub</h1>
+
+<form id="careerForm">
+    <label>Field:
+        <select id="field">
+            <option value="">Select Field</option>
+            <option value="mechanical">Mechanical</option>
+            <option value="accounting">Accounting</option>
+            <option value="it">IT</option>
+            <option value="healthcare">Healthcare</option>
+            <option value="business">Business</option>
+            <option value="arts">Arts</option>
+            <option value="entrepreneurship">Entrepreneurship</option>
+        </select>
+    </label>
+
+    <label>Education:
+        <select id="education">
+            <option value="">Select Education</option>
+            <option value="school">School</option>
+            <option value="diploma">Diploma</option>
+            <option value="undergraduate">Undergraduate</option>
+            <option value="masters">Masters</option>
+            <option value="phd">PhD</option>
+        </select>
+    </label>
+
+    <label>Degree / Certification:
+        <select id="degree">
+            <option value="">Select Degree</option>
+        </select>
+    </label>
+
+    <label>Experience:
+        <select id="experience">
+            <option value="">Select Experience Level</option>
+            <option value="student">Student</option>
+            <option value="entry">Entry</option>
+            <option value="manager">Manager</option>
+            <option value="senior">Senior</option>
+            <option value="entrepreneur">Entrepreneur</option>
+        </select>
+    </label>
+
+    <label>Language:
+        <select id="language">
+            <option value="en">English</option>
+            <option value="si">Sinhala</option>
+            <option value="ta">Tamil</option>
+        </select>
+    </label>
+
+    <button type="submit">See My Roadmap</button>
+</form>
+
+<h2>Your Roadmap:</h2>
+<div id="roadmapOutput"></div>
+
+<hr>
+<h2>Admin Panel: Add / Update Degree</h2>
+<label>Field:
+    <select id="adminField">
+        <option value="">Select Field</option>
+        <option value="mechanical">Mechanical</option>
+        <option value="accounting">Accounting</option>
+        <option value="it">IT</option>
+        <option value="healthcare">Healthcare</option>
+        <option value="business">Business</option>
+        <option value="arts">Arts</option>
+        <option value="entrepreneurship">Entrepreneurship</option>
+    </select>
+</label>
+
+<label>Education:
+    <select id="adminEducation">
+        <option value="">Select Education</option>
+        <option value="school">School</option>
+        <option value="diploma">Diploma</option>
+        <option value="undergraduate">Undergraduate</option>
+        <option value="masters">Masters</option>
+        <option value="phd">PhD</option>
+    </select>
+</label>
+
+<label>Degree Name:
+    <input type="text" id="adminDegreeName" placeholder="e.g. BSc Mechanical">
+</label>
+
+<label>Experience Level:
+    <select id="adminExperience">
+        <option value="">Select Experience</option>
+        <option value="student">Student</option>
+        <option value="entry">Entry</option>
+        <option value="manager">Manager</option>
+        <option value="senior">Senior</option>
+        <option value="entrepreneur">Entrepreneur</option>
+    </select>
+</label>
+
+<label>Skills (comma separated): <input type="text" id="adminSkills" placeholder="e.g. CAD, FEA"></label>
+<label>Career Steps (comma separated): <input type="text" id="adminCareer" placeholder="e.g. Junior Engineer, Senior Engineer"></label>
+<label>Communities (comma separated, format: Name|Link): <input type="text" id="adminCommunity" placeholder="IMechE|https://www.imeche.org/"></label>
+
+<button id="addDegreeBtn">Add / Update Degree</button>
+
+<script src="script.js"></script>
+</body>
+</html>
